@@ -1,0 +1,13 @@
+{
+  "name": "remise-a-niveau",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "test:s1": "pnpm --filter semaine1 test",
+    "test:s2": "pnpm --filter semaine2 test",
+    "test:s3": "pnpm --filter semaine3 test"
+  },
+  "dependencies": {
+    "typescript": "^7.0.2"
+  }
+}

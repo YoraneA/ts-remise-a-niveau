@@ -1,0 +1,10 @@
+# Semaines 1 à 3. La semaine 4 est un monorepo indépendant (voir semaine4/pnpm-workspace.yaml) :
+# on y lance pnpm depuis le dossier semaine4/.
+packages:
+  - semaine1
+  - semaine2
+  - semaine3
+
+onlyBuiltDependencies:
+  - better-sqlite3
+  - esbuild

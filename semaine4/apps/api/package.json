@@ -1,0 +1,39 @@
+{
+  "name": "api",
+  "private": true,
+  "scripts": {
+    "start": "node -r ts-node/register/transpile-only src/main.ts",
+    "dev": "node --watch -r ts-node/register/transpile-only src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "migration:run": "TS_NODE_TRANSPILE_ONLY=true typeorm-ts-node-commonjs migration:run -d src/data-source.ts",
+    "migration:revert": "TS_NODE_TRANSPILE_ONLY=true typeorm-ts-node-commonjs migration:revert -d src/data-source.ts",
+    "migration:show": "TS_NODE_TRANSPILE_ONLY=true typeorm-ts-node-commonjs migration:show -d src/data-source.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.900.0",
+    "@aws-sdk/s3-request-presigner": "^3.900.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/typeorm": "^11.0.0",
+    "better-sqlite3": "^12.4.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "typeorm": "~0.3.27",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.1.0",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^6.0.2",
+    "jest": "^29.7.0",
+    "supertest": "^7.1.0",
+    "ts-jest": "^29.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  }
+}
