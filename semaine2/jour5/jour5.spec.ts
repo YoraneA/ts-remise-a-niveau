@@ -1,3 +1,5 @@
+import { readFileSync } from "fs";
+import { join } from "path";
 import { DataSource } from "typeorm";
 import { createDataSource } from "./data-source";
 import { findWithRelations, findWithoutRelations, seed } from "./jour5";
@@ -38,5 +40,26 @@ describe("Jour 5 : entités et relations", () => {
     const tags = ds.getMetadata("Product").relations.find((r) => r.propertyName === "tags");
     expect(tags?.isManyToMany).toBe(true);
     expect(tags?.junctionEntityMetadata).toBeDefined();
+  });
+
+  it("price est une colonne décimale", () => {
+    const price = ds.getMetadata("Product").findColumnWithPropertyName("price");
+    expect(price).toBeDefined();
+    expect(["decimal", "numeric"]).toContain(ds.driver.normalizeType(price!));
+  });
+
+  it("la relation ManyToOne n'a pas de côté inverse (Category n'a pas de OneToMany)", () => {
+    const category = ds.getMetadata("Product").relations.find((r) => r.propertyName === "category");
+    expect(category?.isManyToOne).toBe(true);
+    expect(category?.givenInverseSidePropertyFactory).toBeUndefined();
+  });
+
+  it("la question sur la clé étrangère a reçu une réponse en bas de jour5.ts", () => {
+    const source = readFileSync(join(__dirname, "jour5.ts"), "utf8");
+    const marker = "Dans quelle table se trouve la clé étrangère";
+    const answer = source.slice(source.indexOf(marker)).split("\n").slice(1).join("\n");
+    expect(source).toContain(marker);
+    expect(answer.replace(/\/\/|\/\*|\*\/|\*/g, "").trim()).not.toMatch(/^(TODO)?$/);
+    expect(answer.toLowerCase()).toContain("product");
   });
 });

@@ -1,5 +1,11 @@
-import { Entity } from "typeorm";
+import {Column, Entity, PrimaryGeneratedColumn} from "typeorm";
 
 // TODO : id, name
 @Entity()
-export class Tag {}
+export class Tag {
+  @PrimaryGeneratedColumn()
+  id!: number;
+
+  @Column()
+  name!: string;
+}
